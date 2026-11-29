@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13&#10;Co-authored-by: &#10;Co-authored-by:">
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/Student-Budget-and-Expense-Planner-OOP-Project-.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "will-m265"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/will-m265/Student-Budget-and-Expense-Planner-OOP-Project-.git",
+    "accountId": "d73212a2-d0de-4eea-92fb-6756107bf7d3"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.317580755641295E-122" />
+      <entry key="S2" value="9.783268411310547E-31" />
+      <entry key="S5" value="4.409499168008191E-12" />
+      <entry key="S10" value="9.849144424352553E-6" />
+      <entry key="S30" value="0.25347530028484755" />
+      <entry key="S60" value="3.9184871240363504" />
+      <entry key="M2" value="16.52288213779038" />
+      <entry key="M5" value="40.30948552235743" />
+      <entry key="M10" value="54.54372258782672" />
+      <entry key="M15" value="60.3640794301772" />
+      <entry key="M30" value="66.82526983153012" />
+      <entry key="H1" value="70.31857839624205" />
+      <entry key="H2" value="72.13513730048888" />
+      <entry key="H4" value="73.06144901513947" />
+      <entry key="D1" value="73.84271786329339" />
+      <entry key="W1" value="73.97751004403473" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0000000000000002" />
+      <entry key="MS500" value="1.0008169921602572" />
+      <entry key="S2" value="1.2465286468810226" />
+      <entry key="S5" value="1.8520348714253023" />
+      <entry key="S10" value="2.3018454536125947" />
+      <entry key="S30" value="2.7427949311709603" />
+      <entry key="S60" value="2.963900500061258" />
+      <entry key="M2" value="3.249815651800025" />
+      <entry key="M5" value="3.605770985181392" />
+      <entry key="M10" value="3.782120433761787" />
+      <entry key="M15" value="3.849658805224677" />
+      <entry key="M30" value="3.9221553818305086" />
+      <entry key="H1" value="3.960383648447981" />
+      <entry key="H2" value="3.9800150145178517" />
+      <entry key="H4" value="3.9899628855714746" />
+      <entry key="D1" value="3.9983209142289313" />
+      <entry key="W1" value="3.9997599774798043" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.002078848012604234" />
+      <entry key="MS500" value="0.2912222576570423" />
+      <entry key="S2" value="0.9312897399365966" />
+      <entry key="S5" value="1.6527492543996574" />
+      <entry key="S10" value="2.1739980005434636" />
+      <entry key="S30" value="2.943984348550709" />
+      <entry key="S60" value="6.853143346075644" />
+      <entry key="M2" value="19.75546721891016" />
+      <entry key="M5" value="43.90685501290606" />
+      <entry key="M10" value="58.321239426536536" />
+      <entry key="M15" value="64.21056352898727" />
+      <entry key="M30" value="70.74578036710889" />
+      <entry key="H1" value="74.27812430419567" />
+      <entry key="H2" value="76.11472949104203" />
+      <entry key="H4" value="77.05119948433689" />
+      <entry key="D1" value="77.84100323391989" />
+      <entry key="W1" value="77.977264940389" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3MnYM1UV6aBafBxth1Ks69J1MZv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="" />
+      <created>1795987746838</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795987746838</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
