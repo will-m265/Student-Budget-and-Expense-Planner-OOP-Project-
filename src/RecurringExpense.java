@@ -51,9 +51,8 @@ public class RecurringExpense extends Expense {
     }
 
 //this calculation still needs clarity
-    double peace;
     public double getAnnualizedCost() {
-        return peace;
+        return  (365.0 / getBillingCycleDays() * getAmount());
     }
 
 

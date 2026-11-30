@@ -35,7 +35,7 @@ public class Income extends Transaction {
 
     // calculateEffectiveAmount
     @Override
-    public double calculateEffectiveAmount(double amount) {
+    public double calculateEffectiveAmount() {
         return getAmount();
     }
 }

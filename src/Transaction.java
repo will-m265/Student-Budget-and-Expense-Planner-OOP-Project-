@@ -106,5 +106,5 @@ abstract class Transaction {
     //Methods should be overridden with reasonable logic in their required class
     public abstract String getTransactionType();
 
-    public abstract double calculateEffectiveAmount(double amount);
+    public abstract double calculateEffectiveAmount();
 }

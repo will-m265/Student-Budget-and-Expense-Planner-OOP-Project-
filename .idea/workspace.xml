@@ -1,115 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;">
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;">
+      <change afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Expense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Expense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Income.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Income.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/RecurringExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/RecurringExpense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Transaction.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_PUSH_TARGETS">
+      <map>
+        <entry key="$PROJECT_DIR$">
+          <value>
+            <list>
+              <push-target source-branch="main" target-branch="Update-branch" target-remote="origin" />
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "history": [
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;history&quot;: [
     {
-      "state": "OPEN"
+      &quot;state&quot;: &quot;OPEN&quot;
     }
   ],
-  "lastFilter": {
-    "state": "OPEN"
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/will-m265/Student-Budget-and-Expense-Planner-OOP-Project-.git",
-    "accountId": "d73212a2-d0de-4eea-92fb-6756107bf7d3"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/will-m265/Student-Budget-and-Expense-Planner-OOP-Project-.git&quot;,
+    &quot;accountId&quot;: &quot;d73212a2-d0de-4eea-92fb-6756107bf7d3&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.303578544185531E-202" />
-      <entry key="S10" value="2.4178046094652154E-101" />
-      <entry key="S30" value="7.992948676636723E-34" />
-      <entry key="S60" value="7.162753771652855E-17" />
-      <entry key="M2" value="2.4379070780562135E-8" />
-      <entry key="M5" value="0.004973712181447408" />
-      <entry key="M10" value="0.5219959744040302" />
-      <entry key="M15" value="2.7671503623946863" />
-      <entry key="M30" value="15.399125444576665" />
-      <entry key="H1" value="36.8708118907168" />
-      <entry key="H2" value="57.23098912419221" />
-      <entry key="H4" value="71.3532180903617" />
-      <entry key="D1" value="85.77896482033537" />
-      <entry key="W1" value="88.53248614656475" />
+      <entry key="MS100" value="1.000000002440798" />
+      <entry key="MS500" value="1.0189455127978397" />
+      <entry key="S2" value="1.371002290777625" />
+      <entry key="S5" value="1.6725903569811444" />
+      <entry key="S10" value="1.8201216293686984" />
+      <entry key="S30" value="2.0282877774946666" />
+      <entry key="S60" value="3.2667058127033934" />
+      <entry key="M2" value="8.249576085513658" />
+      <entry key="M5" value="25.99214594902242" />
+      <entry key="M10" value="48.023901554416845" />
+      <entry key="M15" value="64.56342728894057" />
+      <entry key="M30" value="106.06810724661143" />
+      <entry key="H1" value="171.08377217601696" />
+      <entry key="H2" value="248.59607637743332" />
+      <entry key="H4" value="315.8044273892885" />
+      <entry key="D1" value="398.40987112138714" />
+      <entry key="W1" value="415.9602233723251" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000054097749165" />
-      <entry key="S2" value="1.0482275054705916" />
-      <entry key="S5" value="1.297384219734786" />
-      <entry key="S10" value="1.5453294598082756" />
-      <entry key="S30" value="1.8169954789557972" />
-      <entry key="S60" value="1.9038780221665959" />
-      <entry key="M2" value="1.9507249981967716" />
-      <entry key="M5" value="1.9800977445972032" />
-      <entry key="M10" value="2.010549599952759" />
-      <entry key="M15" value="2.1124764419456046" />
-      <entry key="M30" value="2.6867746654632247" />
-      <entry key="H1" value="3.6595966819308074" />
-      <entry key="H2" value="4.576888315570626" />
-      <entry key="H4" value="5.210615374539042" />
-      <entry key="D1" value="5.856107562849653" />
-      <entry key="W1" value="5.9791199899201395" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.0554774173993878E-87" />
+      <entry key="S5" value="1.6609046745849718E-35" />
+      <entry key="S10" value="4.668242959078439E-18" />
+      <entry key="S30" value="2.454177342972655E-6" />
+      <entry key="S60" value="0.0021905656931630393" />
+      <entry key="M2" value="0.06632091322230221" />
+      <entry key="M5" value="0.5821500814609442" />
+      <entry key="M10" value="1.7818299478570094" />
+      <entry key="M15" value="3.513294865016858" />
+      <entry key="M30" value="10.050557793570519" />
+      <entry key="H1" value="20.472374343155558" />
+      <entry key="H2" value="31.06343874312781" />
+      <entry key="H4" value="39.06423757315463" />
+      <entry key="D1" value="47.918550722084625" />
+      <entry key="W1" value="49.695402810362516" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.145878762605304E-6" />
-      <entry key="MS500" value="0.07350579336177655" />
-      <entry key="S2" value="0.538022240889961" />
-      <entry key="S5" value="0.967733652592894" />
-      <entry key="S10" value="1.322029815386793" />
-      <entry key="S30" value="1.720538267031836" />
-      <entry key="S60" value="1.8520444310698014" />
-      <entry key="M2" value="1.9238281440473046" />
-      <entry key="M5" value="1.974066365398449" />
-      <entry key="M10" value="2.526974997325475" />
-      <entry key="M15" value="4.875819830860671" />
-      <entry key="M30" value="18.08374697835216" />
-      <entry key="H1" value="40.52912096435211" />
-      <entry key="H2" value="61.807133867443035" />
-      <entry key="H4" value="76.56342714912236" />
-      <entry key="D1" value="91.6349987942247" />
-      <entry key="W1" value="94.51159546386042" />
+      <entry key="MS100" value="2.5647546445236227E-9" />
+      <entry key="MS500" value="0.023952766314431075" />
+      <entry key="S2" value="0.6354262964313108" />
+      <entry key="S5" value="1.2598234461267646" />
+      <entry key="S10" value="1.5864044408719118" />
+      <entry key="S30" value="1.9414107579092708" />
+      <entry key="S60" value="3.211815037981184" />
+      <entry key="M2" value="8.261213620850066" />
+      <entry key="M5" value="26.51325576664586" />
+      <entry key="M10" value="49.74786575165356" />
+      <entry key="M15" value="68.0222743009828" />
+      <entry key="M30" value="116.06952561172231" />
+      <entry key="H1" value="191.51594812323168" />
+      <entry key="H2" value="279.63182543693455" />
+      <entry key="H4" value="354.85206364483787" />
+      <entry key="D1" value="446.3251655382353" />
+      <entry key="W1" value="465.65514730498" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3MnYM1UV6aBafBxth1Ks69J1MZv" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -144,6 +166,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
-    <option name="LAST_COMMIT_MESSAGE" value="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <option name="LAST_COMMIT_MESSAGE" value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
   </component>
 </project>

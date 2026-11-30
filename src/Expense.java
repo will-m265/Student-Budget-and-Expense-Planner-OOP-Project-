@@ -7,7 +7,8 @@ public class Expense extends Transaction {
         super();
     }
 
-    public Expense(String paymentMethod, String transactionId, double amount, String date, String transactionDescription, Category category) {
+    public Expense(String paymentMethod, String transactionId, double amount, String date,
+                   String transactionDescription, Category category) {
         super(transactionId, amount, date, transactionDescription, category);
         this.paymentMethod = paymentMethod;
     }
@@ -27,8 +28,8 @@ public class Expense extends Transaction {
     }
 
     @Override 
-    public double calculateEffectiveAmount(double amount) {
-        return getAmount();
+    public double calculateEffectiveAmount() {
+        return -getAmount();
     }
     
 }
