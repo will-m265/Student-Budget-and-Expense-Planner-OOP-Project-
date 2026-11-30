@@ -13,11 +13,10 @@ public class RecurringExpense extends Expense {
     }
 
 
-    public RecurringExpense(String id, double amount, String date,
-                           String description, Category category,
-                           String paymentMethod, int billingCycleDays,
+    public RecurringExpense(String paymentMethod, String transactionId, double amount, String date,
+                            String transactionDescription, Category category, int billingCycleDays,
                            boolean autoRenew) {
-                            super(id, amount, date, description, category, paymentMethod);
+                            super(paymentMethod, transactionId, amount, date, transactionDescription, category);
                             
                             if (billingCycleDays <= 0) {
                                 throw new IllegalArgumentException(
