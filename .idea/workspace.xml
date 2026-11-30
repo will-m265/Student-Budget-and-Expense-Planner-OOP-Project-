@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;">
-      <change afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Expense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Expense.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Income.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Income.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/RecurringExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/RecurringExpense.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Transaction.java" afterDir="false" />
-    </list>
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Push implementing the main class for the project. Everything works and is stable but a key feature is missing (Expenses aren't currently deducted from the savings of the user). This will be done at a later date. &#10;&#10;Updates to be made:&#10;1. File I/O is currently being developed.&#10;2. GUI is under consideration.&#10;&#10;Fixes: &#10;1. corrected the  abstract double method, calculateEffectiveAmount, in the Transaction, Expense and Income classes.&#10;&#10;2. Rewrote the getAnnualizedCost method in the RecurringExpense class." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -53,61 +46,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000002440798" />
-      <entry key="MS500" value="1.0189455127978397" />
-      <entry key="S2" value="1.371002290777625" />
-      <entry key="S5" value="1.6725903569811444" />
-      <entry key="S10" value="1.8201216293686984" />
-      <entry key="S30" value="2.0282877774946666" />
-      <entry key="S60" value="3.2667058127033934" />
-      <entry key="M2" value="8.249576085513658" />
-      <entry key="M5" value="25.99214594902242" />
-      <entry key="M10" value="48.023901554416845" />
-      <entry key="M15" value="64.56342728894057" />
-      <entry key="M30" value="106.06810724661143" />
-      <entry key="H1" value="171.08377217601696" />
-      <entry key="H2" value="248.59607637743332" />
-      <entry key="H4" value="315.8044273892885" />
-      <entry key="D1" value="398.40987112138714" />
-      <entry key="W1" value="415.9602233723251" />
+      <entry key="MS100" value="2.2595106839056872E-278" />
+      <entry key="MS500" value="2.9713155699493077E-56" />
+      <entry key="S2" value="2.5522196436797856E-14" />
+      <entry key="S5" value="1.360307569375725E-5" />
+      <entry key="S10" value="0.014245887525913393" />
+      <entry key="S30" value="2.345619443159207" />
+      <entry key="S60" value="12.620635093545816" />
+      <entry key="M2" value="39.379382791346785" />
+      <entry key="M5" value="95.61079172258403" />
+      <entry key="M10" value="144.09828730357293" />
+      <entry key="M15" value="174.1006488180869" />
+      <entry key="M30" value="233.27754128062833" />
+      <entry key="H1" value="310.8717290052944" />
+      <entry key="H2" value="399.098549292617" />
+      <entry key="H4" value="475.275697405925" />
+      <entry key="D1" value="569.415935895196" />
+      <entry key="W1" value="589.5150813528899" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0554774173993878E-87" />
-      <entry key="S5" value="1.6609046745849718E-35" />
-      <entry key="S10" value="4.668242959078439E-18" />
-      <entry key="S30" value="2.454177342972655E-6" />
-      <entry key="S60" value="0.0021905656931630393" />
-      <entry key="M2" value="0.06632091322230221" />
-      <entry key="M5" value="0.5821500814609442" />
-      <entry key="M10" value="1.7818299478570094" />
-      <entry key="M15" value="3.513294865016858" />
-      <entry key="M30" value="10.050557793570519" />
-      <entry key="H1" value="20.472374343155558" />
-      <entry key="H2" value="31.06343874312781" />
-      <entry key="H4" value="39.06423757315463" />
-      <entry key="D1" value="47.918550722084625" />
-      <entry key="W1" value="49.695402810362516" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000000000173" />
+      <entry key="S60" value="1.0000001834388472" />
+      <entry key="M2" value="1.0006069012234566" />
+      <entry key="M5" value="1.0890475486936566" />
+      <entry key="M10" value="1.696882818255781" />
+      <entry key="M15" value="2.878928567911129" />
+      <entry key="M30" value="8.350011178338484" />
+      <entry key="H1" value="18.507217665767634" />
+      <entry key="H2" value="29.7259228224078" />
+      <entry key="H4" value="38.56570829355489" />
+      <entry key="D1" value="48.60717150324851" />
+      <entry key="W1" value="50.6491416220598" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.5647546445236227E-9" />
-      <entry key="MS500" value="0.023952766314431075" />
-      <entry key="S2" value="0.6354262964313108" />
-      <entry key="S5" value="1.2598234461267646" />
-      <entry key="S10" value="1.5864044408719118" />
-      <entry key="S30" value="1.9414107579092708" />
-      <entry key="S60" value="3.211815037981184" />
-      <entry key="M2" value="8.261213620850066" />
-      <entry key="M5" value="26.51325576664586" />
-      <entry key="M10" value="49.74786575165356" />
-      <entry key="M15" value="68.0222743009828" />
-      <entry key="M30" value="116.06952561172231" />
-      <entry key="H1" value="191.51594812323168" />
-      <entry key="H2" value="279.63182543693455" />
-      <entry key="H4" value="354.85206364483787" />
-      <entry key="D1" value="446.3251655382353" />
-      <entry key="W1" value="465.65514730498" />
+      <entry key="MS100" value="2.9103830456733665E-11" />
+      <entry key="MS500" value="0.007812500000000002" />
+      <entry key="S2" value="0.2973017787507058" />
+      <entry key="S5" value="0.6155858015194127" />
+      <entry key="S10" value="0.7988207631889672" />
+      <entry key="S30" value="3.2646886045753307" />
+      <entry key="S60" value="13.567490139561723" />
+      <entry key="M2" value="40.33753940534374" />
+      <entry key="M5" value="96.6638171016084" />
+      <entry key="M10" value="145.7564292022067" />
+      <entry key="M15" value="176.93898161101453" />
+      <entry key="M30" value="241.58547365640703" />
+      <entry key="H1" value="329.34139055466824" />
+      <entry key="H2" value="428.7972480223023" />
+      <entry key="H4" value="513.8246250481095" />
+      <entry key="D1" value="618.0197352212906" />
+      <entry key="W1" value="640.1637249423609" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -122,16 +115,17 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -167,6 +161,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
     <MESSAGE value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
-    <option name="LAST_COMMIT_MESSAGE" value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Push implementing the main class for the project. Everything works and is stable but a key feature is missing (Expenses aren't currently deducted from the savings of the user). This will be done at a later date. &#10;&#10;Updates to be made:&#10;1. File I/O is currently being developed.&#10;2. GUI is under consideration.&#10;&#10;Fixes: &#10;1. corrected the  abstract double method, calculateEffectiveAmount, in the Transaction, Expense and Income classes.&#10;&#10;2. Rewrote the getAnnualizedCost method in the RecurringExpense class." />
+    <option name="LAST_COMMIT_MESSAGE" value="Push implementing the main class for the project. Everything works and is stable but a key feature is missing (Expenses aren't currently deducted from the savings of the user). This will be done at a later date. &#10;&#10;Updates to be made:&#10;1. File I/O is currently being developed.&#10;2. GUI is under consideration.&#10;&#10;Fixes: &#10;1. corrected the  abstract double method, calculateEffectiveAmount, in the Transaction, Expense and Income classes.&#10;&#10;2. Rewrote the getAnnualizedCost method in the RecurringExpense class." />
   </component>
 </project>
