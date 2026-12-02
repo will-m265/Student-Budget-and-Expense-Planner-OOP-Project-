@@ -85,10 +85,12 @@ public class Main {
                             System.out.println("Is It An Auto-Renewal? (true/false): ");
                             boolean recAutoRenewal = parseBooleanInput(input);
 
-                            transactions.add(new RecurringExpense(recPayment, recId, recAmount, recDate, recDesc,
-                                    recCategory,
-                                    recDays, recAutoRenewal));
+                            RecurringExpense recExpense = new RecurringExpense(recPayment, recId, recAmount, recDate,
+                                    recDesc,
+                                    recCategory, recDays, recAutoRenewal);
+                            transactions.add(recExpense);
                             System.out.println("Recurring expense added successfully.");
+                            displayExpenseAlert(recExpense, transactions);
                             break;
 
                         case 3:
@@ -115,10 +117,12 @@ public class Main {
                             System.out.print("Is It An Essential Expense? (true/false): ");
                             boolean oneEssential = parseBooleanInput(input);
 
-                            transactions.add(new OneTimeExpense(onePayment, oneId, oneAmount, oneDate, oneDesc,
-                                    oneCategory,
-                                    oneVendor, oneEssential));
+                            OneTimeExpense oneExpense = new OneTimeExpense( onePayment, oneId, oneAmount, oneDate,
+                                    oneDesc,
+                                    oneCategory, oneVendor, oneEssential);
+                            transactions.add(oneExpense);
                             System.out.println("One-Time expense added successfully.");
+                            displayExpenseAlert(oneExpense, transactions);
                             break;
 
                         case 4:
