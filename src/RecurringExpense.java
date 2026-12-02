@@ -18,13 +18,8 @@ public class RecurringExpense extends Expense {
                            boolean autoRenew) {
                             super(paymentMethod, transactionId, amount, date, transactionDescription, category);
                             
-                            if (billingCycleDays <= 0) {
-                                throw new IllegalArgumentException(
-                                    "Billing cycle days must be greater than zero.");
-                                }
-                                
-                                this.billingCycleDays = billingCycleDays;
-                                this.autoRenew = autoRenew;
+                            setBillingCycleDays(billingCycleDays);
+                            setAutoRenew(autoRenew);
                             }
 
 
@@ -50,7 +45,7 @@ public class RecurringExpense extends Expense {
         this.autoRenew = autoRenew;
     }
 
-//this calculation still needs clarity
+    //Calculates the users year-end cost of the expense they are adding to the list
     public double getAnnualizedCost() {
         return  (365.0 / getBillingCycleDays() * getAmount());
     }

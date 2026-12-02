@@ -29,6 +29,7 @@ public class Income extends Transaction {
     }
 
     // getTransactionType
+    @Override
     public String getTransactionType() {
         return "Income";
     }

@@ -13,16 +13,19 @@ public class OneTimeExpense extends Expense{
     public OneTimeExpense(String paymentMethod, String transactionId, double amount, String date,
             String transactionDescription, Category category, String vendor, boolean isEssential) {
         super(paymentMethod, transactionId, amount, date, transactionDescription, category);
-        this.vendor = vendor;
-        this.isEssential = isEssential;
+        setVendor(vendor);
+        setEssential(isEssential);
     }
 
     public String getVendor() {
-        return vendor;
+        return (vendor != null && !vendor.trim().isEmpty()) ? vendor : "Unknown Vendor";
     }
 
     public void setVendor(String vendor) {
-        this.vendor = vendor;
+        if (vendor == null || vendor.trim().isEmpty()) {
+            throw new IllegalArgumentException("Vendor cannot be null or empty");
+        }
+        this.vendor = vendor.trim().toUpperCase();
     }
 
     public boolean isEssential() {
@@ -34,8 +37,18 @@ public class OneTimeExpense extends Expense{
     }
 
     @Override
+    public String getBalanceAlert(double netBalance) {
+        String alert = super.getBalanceAlert(netBalance);
+        if (alert != null && !isEssential ) {
+            return alert + String.format("%n   -> Note: This alert was triggered by a non-essential expense" +
+                            " (\"%s\" at %s).",
+                    getTransactionDescription(), getVendor());
+        }
+        return alert;
+    }
+
+    @Override
     public String getTransactionType(){
-        System.out.println("The transaction type is: One-Time Expense");
         return "One-Time Expense";
     }
 

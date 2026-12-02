@@ -1,6 +1,9 @@
 package src;
 
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 abstract class Transaction {
 
     //Declaring data fields for the transaction class
@@ -35,19 +38,19 @@ abstract class Transaction {
 
     public void setTransactionId(String transactionId) {
         if (transactionId == null || transactionId.isEmpty()) {
-            System.out.println("Transaction ID Cannot Be Empty");
+            throw new  IllegalArgumentException("Transaction ID cannot be null or empty");
         } else {
             this.transactionId = transactionId.trim().toUpperCase();
         }
     }
 
     public double getAmount() {
-        return amount;
+        return amount >= 0 ? amount : 0;
     }
 
     public void setAmount(double amount) {
         if  (amount <= 0) {
-            System.out.println("Amount Cannot Be Zero Or Less");
+            throw new  IllegalArgumentException("Amount must be positive");
         } else {
             this.amount = amount;
         }
@@ -58,6 +61,15 @@ abstract class Transaction {
     }
 
     public void setDate(String date) {
+        if (date == null || date.isEmpty()) {
+            throw new  IllegalArgumentException("Date cannot be null or empty");
+        }
+        String trimmedDate = date.trim().toUpperCase();
+        try  {
+            LocalDate localDate = LocalDate.parse(trimmedDate);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Invalid Date Format ' " + trimmedDate + "'. Expected YYYY-MM-DD.", e);
+        }
         this.date = date;
     }
 
@@ -67,7 +79,7 @@ abstract class Transaction {
 
     public void setTransactionDescription(String transactionDescription) {
         if (transactionDescription == null || transactionDescription.isEmpty()) {
-            System.out.println("Transaction Description Cannot Be Empty");
+            throw new  IllegalArgumentException("Transaction description cannot be null or empty");
         } else{
             this.transactionDescription = transactionDescription.trim().toUpperCase();
         }
@@ -79,7 +91,7 @@ abstract class Transaction {
 
     public void setCategory(Category category) {
         if (category == null) {
-            System.out.println("Category Cannot Be Empty");
+            throw new  IllegalArgumentException("Category cannot be null");
         }
 
         this.category = category;
