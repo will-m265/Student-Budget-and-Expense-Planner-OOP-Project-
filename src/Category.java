@@ -21,6 +21,6 @@ public enum Category {
     }
 
     public String getCategoryString() {
-        return this.categoryString;
+        return categoryString;
     }
 }

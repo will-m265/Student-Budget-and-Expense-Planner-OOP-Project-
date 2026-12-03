@@ -1,7 +1,14 @@
 package src;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Main {
@@ -21,25 +28,22 @@ public class Main {
                 System.out.println("2. Add Recurring Expense");
                 System.out.println("3. Add One-Time Expense");
                 System.out.println("4. View All Transactions & Balance");
-                System.out.printf("5. Set Balance Alert Threshold (Current: $%.2f)%n", Expense.getAlertThreshold());
-                System.out.println("6. Exit");
-                System.out.print("Choose an option (1-6): ");
+                System.out.println("5. Configure Budget & Alert Settings");
+                System.out.println("6. Save All Information to File");
+                System.out.println("7. Exit");
+                System.out.print("Choose an option (1-7): ");
 
                 int choice;
                 try {
                     choice = Integer.parseInt(input.nextLine().trim());
                 } catch (NumberFormatException e) {
-                    System.out.println("Please enter a number between 1 and 5");
-                    continue;
-                }
-                if (choice < 1 || choice > 6) {
-                    System.out.println("Please enter a number between 1 and 5");
+                    System.out.println("[Menu Error] Invalid input. Please enter a number between 1 and 6.");
                     continue;
                 }
 
-                try {
-                    switch (choice) {
-                        case 1:
+                switch (choice) {
+                    case 1:
+                        try {
                             System.out.print("Enter Transaction ID (e.g. INC-001): ");
                             String incId = input.nextLine();
 
@@ -57,12 +61,21 @@ public class Main {
                             System.out.print("Enter Income Source: ");
                             String incSource = input.nextLine();
 
-                            transactions.add(new Income(incId, incAmount, incDate, incDesc, incCategory, incSource));
-                            System.out.println("Income added successfully.");
-                            break;
+                            Income income = new Income(incId, incAmount, incDate, incDesc, incCategory, incSource);
+                            income.recordIncome();
+                            transactions.add(income);
+                            System.out.printf("Income added successfully! New Wallet Balance: GHS %.2f%n",
+                                    Expense.getBalance());
+                        } catch (NumberFormatException e) {
+                            System.out.println("[Income Error] Invalid number entered. Income was not added.");
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[Income Error] " + e.getMessage() + " Income was not added.");
+                        }
+                        break;
 
-                        case 2:
-                            System.out.print("Enter Transaction ID (e.g. REC-EXP-001): ");
+                    case 2:
+                        try {
+                            System.out.print("Enter Transaction ID (e.g. EXP-101): ");
                             String recId = input.nextLine();
 
                             System.out.print("Enter Amount (GHS): ");
@@ -79,22 +92,31 @@ public class Main {
                             System.out.print("Enter Payment Method: ");
                             String recPayment = input.nextLine();
 
-                            System.out.println("Enter Billing Cycle Days (e.g. 30): ");
-                            int recDays = parsePositiveIntInput(input, 30);
+                            System.out.print("Enter Billing Cycle Days (e.g. 30): ");
+                            int recDays = parsePositiveIntInput(input);
 
-                            System.out.println("Is It An Auto-Renewal? (true/false): ");
+                            System.out.print("Is It An Auto-Renewal? (true/false): ");
                             boolean recAutoRenewal = parseBooleanInput(input);
 
                             RecurringExpense recExpense = new RecurringExpense(recPayment, recId, recAmount, recDate,
-                                    recDesc,
-                                    recCategory, recDays, recAutoRenewal);
-                            transactions.add(recExpense);
-                            System.out.println("Recurring expense added successfully.");
-                            displayExpenseAlert(recExpense, transactions);
-                            break;
+                                    recDesc, recCategory, recDays, recAutoRenewal);
 
-                        case 3:
-                            System.out.print("Enter Transaction ID (e.g. ONE-EXP-001): ");
+                            if (recExpense.recordExpense()) {
+                                transactions.add(recExpense);
+                                System.out.println("Recurring Expense recorded successfully!");
+                            } else {
+                                System.out.println("Recurring Expense was not recorded.");
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("[Recurring Expense Error] Invalid numeric input (amount or billing days). Expense was not added.");
+                        } catch (IllegalArgumentException | IllegalStateException e) {
+                            System.out.println("[Recurring Expense Error] " + e.getMessage() + " Expense was not added.");
+                        }
+                        break;
+
+                    case 3:
+                        try {
+                            System.out.print("Enter Transaction ID (e.g. EXP-201): ");
                             String oneId = input.nextLine();
 
                             System.out.print("Enter Amount (GHS): ");
@@ -118,177 +140,263 @@ public class Main {
                             boolean oneEssential = parseBooleanInput(input);
 
                             OneTimeExpense oneExpense = new OneTimeExpense( onePayment, oneId, oneAmount, oneDate,
-                                    oneDesc,
-                                    oneCategory, oneVendor, oneEssential);
-                            transactions.add(oneExpense);
-                            System.out.println("One-Time expense added successfully.");
-                            displayExpenseAlert(oneExpense, transactions);
-                            break;
+                                    oneDesc, oneCategory, oneVendor, oneEssential);
 
-                        case 4:
-                            printSummary(transactions);
-                            break;
-
-                        case 5:
-                            updateAlertThreshold(input);
-                            if (!transactions.isEmpty()) {
-                                String alert = Expense.evaluateBalanceAlert(calculateNetBalance(transactions));
-                                if (alert != null) {
-                                    System.out.println(alert);
-                                }
+                            if (oneExpense.recordExpense()) {
+                                transactions.add(oneExpense);
+                                System.out.println("One-Time Expense recorded successfully!");
+                            } else {
+                                System.out.println("One-Time Expense was not recorded.");
                             }
-                            break;
+                        } catch (NumberFormatException e) {
+                            System.out.println("[One-Time Expense Error] Invalid numeric input. Expense was not added.");
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[One-Time Expense Error] " + e.getMessage() + " Expense was not added.");
+                        }
+                        break;
 
-                        case 6:
-                            running = false;
-                            System.out.println("Exiting...");
-                            break;
-                    }
-                } catch (IllegalArgumentException | IllegalStateException e) {
-                    System.out.println("Input Stream closed unexpectedly. Exiting...");
-                } catch (Exception e) {
-                    System.out.println("An unexpected error occurred: " + e.getMessage());
+                    case 4:
+                        try {
+                            printSummary(transactions);
+                        } catch (IllegalArgumentException | IllegalStateException e) {
+                            System.out.println("[Summary Error] Unable to get summary: " + e.getMessage());
+                        }
+                        break;
+
+                    case 5:
+                        configureBudgetAndAlerts(input);
+                        break;
+
+                    case 6:
+                        try {
+                            System.out.print("Enter file name: ");
+                            String fileName = input.nextLine().trim();
+                            if (fileName.isEmpty()) {
+                                fileName = "student_budget_report.txt";
+                            } else if (!fileName.contains(".")) {
+                                fileName += ".txt";
+                            }
+                            File savedFile = saveToFile(transactions, fileName);
+                            System.out.println("All information successfully to: " + savedFile.getAbsolutePath());
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[File Error] " + e.getMessage());
+                        } catch (IOException e) {
+                            System.out.println("[File Error] Could not write to file: " + e.getMessage());
+                        }
+                        break;
+
+                    case 7:
+                        running = false;
+                        System.out.println("Exiting...");
+                        break;
+
+                    default:
+                        System.out.println("[Menu Error] Invalid menu choice. Please select between 1 and 6.");
+                        break;
                 }
             }
+        } catch (NoSuchElementException | IllegalStateException e) {
+            System.out.println("\n[Input Error] Input stream closed unexpectedly. Exiting application.");
+        } catch (Exception e) {
+            System.err.println("[Fatal Error] An unexpected error occurred: " + e.getMessage());
         }
     }
 
-    private static double calculateNetBalance(List<Transaction> transactions) {
-        if (transactions == null) {
-            throw new IllegalArgumentException("Transaction list cannot be null.");
+    private static double parseDoubleInput(Scanner input) {
+        String raw = input.nextLine().trim();
+        double value = Double.parseDouble(raw);
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            throw new IllegalArgumentException("Numeric input must be finite.");
         }
-        double netBalance = 0.0;
-        for (Transaction t : transactions) {
-            if (t != null) {
-                netBalance += t.calculateEffectiveAmount();
+        return value;
+    }
+
+    private static int parsePositiveIntInput(Scanner input) {
+        String raw = input.nextLine().trim();
+        int value = Integer.parseInt(raw);
+        if (value <= 0) {
+            throw new IllegalArgumentException("Value must be greater than 0.");
+        }
+        return value;
+    }
+
+    private static boolean parseBooleanInput(Scanner input) {
+        String raw = input.nextLine().trim().toLowerCase();
+        if (raw.equals("true")) {
+            return true;
+        }
+        if (raw.equals("false")) {
+            return false;
+        }
+        throw new IllegalArgumentException("Invalid boolean input '" + raw + "'. Expected 'true' or 'false'.");
+    }
+
+    private static Category promptCategory(Scanner input) {
+        List<Category> selectable = new ArrayList<>();
+        for (Category c : Category.values()) {
+            if (c != Category.NOT_PROVIDED) {
+                selectable.add(c);
             }
         }
-        return netBalance;
-    }
 
-    private static void displayExpenseAlert(Expense expense, List<Transaction> transactions) {
-        if (expense == null) {
-            throw new IllegalArgumentException("Expense cannot be null.");
+        System.out.println("Select Category:");
+        for (int i = 0; i < selectable.size(); i++) {
+            System.out.println((i + 1) + ". " + selectable.get(i).getCategoryString());
         }
-        String alert = expense.getBalanceAlert(calculateNetBalance(transactions));
-        if (alert != null) {
-            System.out.println(alert);
-        }
-    }
+        System.out.print("Enter choice number (1-" + selectable.size() + "): ");
 
-    private static void updateAlertThreshold(Scanner scanner) {
-        System.out.print("Enter new low-balance alert threshold (GHS): ");
-        String input = scanner.nextLine().trim();
-        try {
-            double newThreshold = Double.parseDouble(input);
-            Expense.setAlertThreshold(newThreshold);
-            System.out.printf("Alert threshold updated to GHS%.2f.%n", Expense.getAlertThreshold());
-        } catch (NumberFormatException e) {
-            System.out.printf(" Invalid numeric input '%s'. Threshold remains GHS%.2f.%n",
-                    input, Expense.getAlertThreshold());
+        int choice = parsePositiveIntInput(input);
+        if (choice > selectable.size()) {
+            throw new IllegalArgumentException("Category choice must be between 1 and " + selectable.size() + ".");
         }
+        return selectable.get(choice - 1);
     }
 
     private static void printSummary(List<Transaction> transactions) {
         if (transactions == null) {
-            throw new IllegalArgumentException("Transactions cannot be null");
+            throw new IllegalArgumentException("Transaction list cannot be null.");
         }
 
-        System.out.println("\n--- STUDENT BUDGET AND EXPENSE PLANNER SUMMARY ---");
+        System.out.println("\n" + Expense.getWalletSummary());
+
+        System.out.println("--- All Recorded Transactions (Income & Expenses) ---");
         if (transactions.isEmpty()) {
             System.out.println("No transactions recorded yet.");
             return;
         }
 
+        double netBalance = 0.0;
         for (Transaction t : transactions) {
-            if (t == null) {
-                continue;
+            if (t != null) {
+                System.out.println(t.getSummary());
+                netBalance += t.calculateEffectiveAmount();
             }
-            System.out.printf("%n[%s] %s | Date: %s | Desc : %s | Category : %s | Amount: GHs%.2f | " +
-                    "Effective: GHS%.2f%n", t.getTransactionId(), t.getTransactionType(), t.getDate(),
-                    t.getTransactionDescription(), t.getCategory(), t.getAmount(),
-                    t.calculateEffectiveAmount());
+        }
+        System.out.printf("Verified Net Balance: GHS %.2f%n", netBalance);
+    }
 
-            switch (t) {
-                case Income inc -> System.out.println("  -> Source: " + inc.getSource());
-                case RecurringExpense rec ->
-                        System.out.printf("  -> Payment: %s | Cycle: %d days | Auto-Renew: %b | Annualized: GHS%.2f%n",
-                                rec.getPaymentMethod(), rec.getBillingCycleDays(), rec.isAutoRenew(),
-                                rec.getAnnualizedCost());
-                case OneTimeExpense one -> System.out.printf("  -> Payment: %s | Vendor: %s | Essential: %b%n",
-                        one.getPaymentMethod(), one.getVendor(), one.isEssential());
-                case Expense exp -> System.out.println("  -> Payment: " + exp.getPaymentMethod());
-                default -> {
+    private static void configureBudgetAndAlerts(Scanner input) {
+        System.out.println("\n--- BUDGET & ALERT SETTINGS ---");
+        System.out.printf("1. Set Overall Budget (Current: GHS %.2f)%n", Expense.getBudget());
+        System.out.printf("2. Set Wallet Alert Percentage (Current: %.1f%%)%n", Expense.getWalletAlertPercent());
+        System.out.printf("3. Set Category Alert Percentage (Current: %.1f%%)%n", Expense.getCategoryAlertPercent());
+        System.out.println("4. Set Category Allocation Percentage");
+        System.out.println("5. Back to Main Menu");
+        System.out.print("Choose an option (1-5): ");
+
+        int subChoice;
+        try {
+            subChoice = Integer.parseInt(input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("[Settings Error] Invalid input. Please enter a number between 1 and 5.");
+            return;
+        }
+
+        switch (subChoice) {
+            case 1:
+                try {
+                    System.out.print("Enter new overall budget (GHS): ");
+                    double newBudget = parseDoubleInput(input);
+                    Expense.setBudget(newBudget);
+                    System.out.printf("Budget updated to GHS %.2f.%n", Expense.getBudget());
+                } catch (NumberFormatException e) {
+                    System.out.println("[Settings Error] Invalid number entered. Budget unchanged.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("[Settings Error] " + e.getMessage());
+                }
+                break;
+
+            case 2:
+                try {
+                    System.out.print("Enter wallet alert percentage (0-100): ");
+                    double percent = parseDoubleInput(input);
+                    Expense.setWalletAlertPercent(percent);
+                    System.out.printf("Wallet alert threshold updated to %.1f%%.%n", Expense.getWalletAlertPercent());
+                } catch (NumberFormatException e) {
+                    System.out.println("[Settings Error] Invalid number entered. Wallet alert unchanged.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("[Settings Error] " + e.getMessage());
+                }
+                break;
+
+            case 3:
+                try {
+                    System.out.print("Enter category alert percentage (0-100): ");
+                    double percent = parseDoubleInput(input);
+                    Expense.setCategoryAlertPercent(percent);
+                    System.out.printf("Category alert threshold updated to %.1f%%.%n", Expense.getCategoryAlertPercent());
+                } catch (NumberFormatException e) {
+                    System.out.println("[Settings Error] Invalid number entered. Category alert unchanged.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("[Settings Error] " + e.getMessage());
+                }
+                break;
+
+            case 4:
+                try {
+                    Category category = promptCategory(input);
+                    System.out.printf("Enter allocation percentage for %s (0-100): ", category.getCategoryString());
+                    double percent = parseDoubleInput(input);
+                    if (Expense.setCategoryPercent(category, percent)) {
+                        System.out.printf("%s allocation set to %.1f%% (GHS %.2f of current wallet).%n",
+                                category.getCategoryString(), percent, Expense.getCategoryLimit(category));
+                    } else {
+                        System.out.println("[Settings Error] Could not set allocation. Ensure percentage is >= 0 and total allocations do not exceed 100%.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("[Settings Error] Invalid number entered. Category allocation unchanged.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("[Settings Error] " + e.getMessage());
+                }
+                break;
+
+            case 5:
+                break;
+
+            default:
+                System.out.println("[Settings Error] Invalid option. Please select between 1 and 5.");
+                break;
+        }
+    }
+
+    private static File saveToFile(List<Transaction> transactions, String fileName) throws IOException {
+        if (transactions == null) {
+            throw new IllegalArgumentException("Transactions cannot be null.");
+        }
+        if (fileName == null || fileName.trim().isEmpty()) {
+            throw new IllegalArgumentException("File name cannot be null or empty.");
+        }
+
+        File file = new File(fileName.trim());
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        String walletSummary = Expense.getWalletSummary().replace("\r\n", "\n").replace("\n",
+                System.lineSeparator());
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+            writer.write("Generated on: " + timestamp + "\n");
+            writer.newLine();
+
+            writer.write(walletSummary);
+            writer.newLine();
+
+            writer.write("--- All Recorded Transactions (Income & Expenses) ---");
+            writer.newLine();
+            if (transactions.isEmpty()) {
+                writer.write("No transactions found.");
+                writer.newLine();
+            } else {
+                for (Transaction transaction : transactions) {
+                    if (transaction != null) {
+                        writer.write(transaction.getSummary());
+                        writer.newLine();
+                    }
                 }
             }
-        }
 
-        double netBalance = calculateNetBalance(transactions);
-        System.out.println("\n----------------------------------------");
-        System.out.printf("Current Net Balance: GHS%.2f (Alert Threshold: GHS%.2f)%n", netBalance,
-                Expense.getAlertThreshold());
-
-        String alert = Expense.evaluateBalanceAlert(netBalance);
-        if (alert != null) {
-            System.out.println(alert);
+            writer.newLine();
+            writer.write(String.format("Current Wallet Balance: GHS %.2f", Expense.getBalance()));
+            writer.newLine();
         }
-    }
-
-    private static double parseDoubleInput(Scanner scanner) {
-        String input = scanner.nextLine().trim();
-        try {
-            double value = Double.parseDouble(input);
-            if (Double.isNaN(value) || Double.isInfinite(value)) {
-                System.out.println("Numeric input must be finite. Defaulting to 0.0.");
-                return 0.0;
-            }
-            return value;
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid numeric input '" + input + "'. Defaulting to 0.0.");
-            return 0.0;
-        }
-    }
-
-    private static int  parsePositiveIntInput(Scanner scanner, int defaultValue) {
-        String input = scanner.nextLine().trim();
-        try {
-            int value = Integer.parseInt(input);
-            if (value <= 0) {
-                System.out.println("Value must be positive. Defaulting to " + defaultValue + ".");
-                return defaultValue;
-            }
-            return value;
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid integer input '" + input + "'. Defaulting to " + defaultValue + ".");
-            return defaultValue;
-        }
-    }
-
-    private static boolean parseBooleanInput(Scanner scanner) {
-        String input = scanner.nextLine().trim().toLowerCase();
-        if (input.equals("true")) {
-            return true;
-        }
-        if (!input.equals("false")) {
-            System.out.println("Invalid input. Defaulting to false.");
-        }
-        return false;
-    }
-
-    private static Category promptCategory(Scanner scanner) {
-        Category[] categories = Category.values();
-        System.out.println("Select Category:");
-        for (int i = 0; i < categories.length; i++) {
-            System.out.println((i + 1) + ". " + categories[i]);
-        }
-        System.out.print("Enter choice number (1-" + categories.length + "): ");
-
-        int choice = parsePositiveIntInput(scanner, categories.length);
-        try {
-            return categories[choice - 1];
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Selection out of range. Defaulting to OTHER.");
-            return Category.OTHER;
-        }
+        return file;
     }
 }

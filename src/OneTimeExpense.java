@@ -8,11 +8,15 @@ public class OneTimeExpense extends Expense{
 
     public OneTimeExpense(){
         super();
+        super.setTransactionId("EXP-200");
+        this.vendor = "UNKNOWN VENDOR";
+        this.isEssential = false;
     }
 
     public OneTimeExpense(String paymentMethod, String transactionId, double amount, String date,
             String transactionDescription, Category category, String vendor, boolean isEssential) {
         super(paymentMethod, transactionId, amount, date, transactionDescription, category);
+        this.vendor = "UNKNOWN VENDOR";
         setVendor(vendor);
         setEssential(isEssential);
     }
@@ -37,14 +41,31 @@ public class OneTimeExpense extends Expense{
     }
 
     @Override
-    public String getBalanceAlert(double netBalance) {
-        String alert = super.getBalanceAlert(netBalance);
-        if (alert != null && !isEssential ) {
-            return alert + String.format("%n   -> Note: This alert was triggered by a non-essential expense" +
-                            " (\"%s\" at %s).",
+    public void setTransactionId(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("ID cannot be null or empty.");
+        }
+        String trimmed = id.trim();
+        if (!trimmed.matches("^EXP-2\\d{2}$")) {
+            throw new IllegalArgumentException(
+                    "Invalid One-Time Expense ID '" + trimmed + "'. Expected format: EXP-2## (e.g., EXP-201).");
+        }
+        super.setTransactionId(trimmed);
+    }
+
+    @Override
+    public void checkAlerts() {
+        super.checkAlerts();
+        if (!isEssential() && hasAnyAlert()) {
+            System.out.printf("   -> Note: Alert triggered by a non-essential purchase (\"%s\" at %s).%n",
                     getTransactionDescription(), getVendor());
         }
-        return alert;
+    }
+
+    @Override
+    public String getSummary() {
+        return super.getSummary() + String.format(" | Vendor: %s | Essential: %b",
+                getVendor(), isEssential());
     }
 
     @Override

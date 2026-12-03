@@ -24,6 +24,7 @@ abstract class Transaction {
 
     public Transaction(String transactionId, double amount, String date, String transactionDescription,
                        Category category) {
+        this();
         setTransactionId(transactionId);
         setAmount(amount);
         setDate(date);
@@ -33,15 +34,18 @@ abstract class Transaction {
 
     //Getters and Setters for the transaction class
     public String getTransactionId() {
-        return transactionId;
+        return (transactionId != null && !transactionId.trim().isEmpty()) ? transactionId : "TXN-000";
     }
 
     public void setTransactionId(String transactionId) {
-        if (transactionId == null || transactionId.isEmpty()) {
-            throw new  IllegalArgumentException("Transaction ID cannot be null or empty");
-        } else {
-            this.transactionId = transactionId.trim().toUpperCase();
+        if (transactionId == null || transactionId.trim().isEmpty()) {
+            throw new IllegalArgumentException("ID cannot be null or empty.");
         }
+        String trimmed = transactionId.trim();
+        if (!trimmed.matches("^[A-Z]{3}-\\d{3}$")) {
+            throw new IllegalArgumentException("Invalid Transaction ID '" + trimmed + "'. Expected format: XXX-###.");
+        }
+        this.transactionId = trimmed;
     }
 
     public double getAmount() {
@@ -51,13 +55,12 @@ abstract class Transaction {
     public void setAmount(double amount) {
         if  (amount <= 0) {
             throw new  IllegalArgumentException("Amount must be positive");
-        } else {
-            this.amount = amount;
         }
+        this.amount = amount;
     }
 
     public String getDate() {
-        return date;
+        return (date != null && !date.trim().isEmpty()) ? date : "N/A";
     }
 
     public void setDate(String date) {
@@ -74,7 +77,8 @@ abstract class Transaction {
     }
 
     public String getTransactionDescription() {
-        return transactionDescription;
+        return (transactionDescription != null && !transactionDescription.trim().isEmpty()) ? transactionDescription :
+                "No description";
     }
 
     public void setTransactionDescription(String transactionDescription) {
@@ -86,32 +90,20 @@ abstract class Transaction {
     }
 
     public Category getCategory() {
-        return category;
+        return (category != null) ? category : Category.NOT_PROVIDED;
     }
 
     public void setCategory(Category category) {
         if (category == null) {
             throw new  IllegalArgumentException("Category cannot be null");
         }
-
         this.category = category;
+    }
 
-        //Switch case to apply correct value to the enums (Might be a redundant considering the code in Category enum
-        // not sure right now)
-        switch(category) {
-            case TUITION ->  this.category = Category.valueOf("TUITION");
-            case TEXTBOOKS ->  this.category = Category.valueOf("TEXTBOOKS");
-            case RENT ->  this.category = Category.valueOf("RENT");
-            case UTILITIES ->  this.category = Category.valueOf("UTILITIES");
-            case FOOD ->  this.category = Category.valueOf("FOOD");
-            case TRANSPORT ->  this.category = Category.valueOf("TRANSPORT");
-            case SCHOLARSHIP ->  this.category = Category.valueOf("SCHOLARSHIP");
-            case PART_TIME_JOB ->  this.category = Category.valueOf("PART TIME JOB");
-            case ALLOWANCE ->  this.category = Category.valueOf("ALLOWANCE");
-            case OTHER ->  this.category = Category.valueOf("OTHER");
-            case null -> {}
-            default -> this.category = Category.NOT_PROVIDED;
-        }
+    public String getSummary() {
+        return String.format("[%s] %s | GHS %.2f | %s | %s | %s",
+                getTransactionId(), getTransactionType(), getAmount(), getDate(),
+                getCategory().getCategoryString(), getTransactionDescription());
     }
 
     //Abstract class Methods(Inherited in Expenses and Income classes)

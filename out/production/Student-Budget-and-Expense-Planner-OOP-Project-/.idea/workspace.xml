@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;">
-      <change afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Category.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Expense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Expense.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Income.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Income.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/OneTimeExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/OneTimeExpense.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/RecurringExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/RecurringExpense.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Transaction.java" afterDir="false" />
     </list>
@@ -53,61 +56,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000002440798" />
-      <entry key="MS500" value="1.0189455127978397" />
-      <entry key="S2" value="1.371002290777625" />
-      <entry key="S5" value="1.6725903569811444" />
-      <entry key="S10" value="1.8201216293686984" />
-      <entry key="S30" value="2.0282877774946666" />
-      <entry key="S60" value="3.2667058127033934" />
-      <entry key="M2" value="8.249576085513658" />
-      <entry key="M5" value="25.99214594902242" />
-      <entry key="M10" value="48.023901554416845" />
-      <entry key="M15" value="64.56342728894057" />
-      <entry key="M30" value="106.06810724661143" />
-      <entry key="H1" value="171.08377217601696" />
-      <entry key="H2" value="248.59607637743332" />
-      <entry key="H4" value="315.8044273892885" />
-      <entry key="D1" value="398.40987112138714" />
-      <entry key="W1" value="415.9602233723251" />
+      <entry key="MS100" value="1.7422617853145246" />
+      <entry key="MS500" value="1.9421312739052423" />
+      <entry key="S2" value="1.9863965604274774" />
+      <entry key="S5" value="2.123417207146648" />
+      <entry key="S10" value="2.772373832930497" />
+      <entry key="S30" value="4.940033343809995" />
+      <entry key="S60" value="6.2880255875019895" />
+      <entry key="M2" value="7.826089776773557" />
+      <entry key="M5" value="13.381127146544397" />
+      <entry key="M10" value="23.691121756171363" />
+      <entry key="M15" value="31.696937873353075" />
+      <entry key="M30" value="49.047007651476804" />
+      <entry key="H1" value="86.76962124311457" />
+      <entry key="H2" value="182.6568624054836" />
+      <entry key="H4" value="353.90136450883466" />
+      <entry key="D1" value="748.8942470226019" />
+      <entry key="W1" value="867.1194705221192" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0554774173993878E-87" />
-      <entry key="S5" value="1.6609046745849718E-35" />
-      <entry key="S10" value="4.668242959078439E-18" />
-      <entry key="S30" value="2.454177342972655E-6" />
-      <entry key="S60" value="0.0021905656931630393" />
-      <entry key="M2" value="0.06632091322230221" />
-      <entry key="M5" value="0.5821500814609442" />
-      <entry key="M10" value="1.7818299478570094" />
-      <entry key="M15" value="3.513294865016858" />
-      <entry key="M30" value="10.050557793570519" />
-      <entry key="H1" value="20.472374343155558" />
-      <entry key="H2" value="31.06343874312781" />
-      <entry key="H4" value="39.06423757315463" />
-      <entry key="D1" value="47.918550722084625" />
-      <entry key="W1" value="49.695402810362516" />
+      <entry key="MS500" value="2.988975047363908E-283" />
+      <entry key="S2" value="2.3381941648791875E-71" />
+      <entry key="S5" value="5.591807716110292E-29" />
+      <entry key="S10" value="7.477945413173916E-15" />
+      <entry key="S30" value="2.002881342885443E-5" />
+      <entry key="S60" value="0.0051110465504541755" />
+      <entry key="M2" value="0.09367694639418812" />
+      <entry key="M5" value="0.6742642096545789" />
+      <entry key="M10" value="1.6062933634733543" />
+      <entry key="M15" value="2.2720736008722904" />
+      <entry key="M30" value="3.5482662994035716" />
+      <entry key="H1" value="5.903257558820723" />
+      <entry key="H2" value="12.21409445404325" />
+      <entry key="H4" value="25.035985221431755" />
+      <entry key="D1" value="57.22766382000432" />
+      <entry key="W1" value="67.1544524841142" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.5647546445236227E-9" />
-      <entry key="MS500" value="0.023952766314431075" />
-      <entry key="S2" value="0.6354262964313108" />
-      <entry key="S5" value="1.2598234461267646" />
-      <entry key="S10" value="1.5864044408719118" />
-      <entry key="S30" value="1.9414107579092708" />
-      <entry key="S60" value="3.211815037981184" />
-      <entry key="M2" value="8.261213620850066" />
-      <entry key="M5" value="26.51325576664586" />
-      <entry key="M10" value="49.74786575165356" />
-      <entry key="M15" value="68.0222743009828" />
-      <entry key="M30" value="116.06952561172231" />
-      <entry key="H1" value="191.51594812323168" />
-      <entry key="H2" value="279.63182543693455" />
-      <entry key="H4" value="354.85206364483787" />
-      <entry key="D1" value="446.3251655382353" />
-      <entry key="W1" value="465.65514730498" />
+      <entry key="MS100" value="0.8408984594993629" />
+      <entry key="MS500" value="1.038732178079148" />
+      <entry key="S2" value="1.5114981044958964" />
+      <entry key="S5" value="1.8767580533825505" />
+      <entry key="S10" value="2.6064265090886125" />
+      <entry key="S30" value="4.853549695081012" />
+      <entry key="S60" value="6.239545107479735" />
+      <entry key="M2" value="7.881836781142915" />
+      <entry key="M5" value="14.017711798550259" />
+      <entry key="M10" value="25.255915175365438" />
+      <entry key="M15" value="33.92934339634676" />
+      <entry key="M30" value="52.56296727888634" />
+      <entry key="H1" value="92.64572566834205" />
+      <entry key="H2" value="194.8466635301987" />
+      <entry key="H4" value="378.91716399129626" />
+      <entry key="D1" value="806.1157777856442" />
+      <entry key="W1" value="934.2729342093178" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -124,12 +127,14 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
 }</component>
   <component name="SharedIndexes">
@@ -167,6 +172,19 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial commit for the project. This includes the original code files for the Category, Transaction, Expense, Income and the related subclasses&#10;Currently there is an issue in the Recurring Expense class which will be addressed in a later update.&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
     <MESSAGE value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
-    <option name="LAST_COMMIT_MESSAGE" value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Push implementing the main class for the project. Everything works and is stable but a key feature is missing (Expenses aren't currently deducted from the savings of the user). This will be done at a later date. &#10;&#10;Updates to be made:&#10;1. File I/O is currently being developed.&#10;2. GUI is under consideration.&#10;&#10;Fixes: &#10;1. corrected the  abstract double method, calculateEffectiveAmount, in the Transaction, Expense and Income classes.&#10;&#10;2. Rewrote the getAnnualizedCost method in the RecurringExpense class." />
+    <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.&#10;&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for." />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IllegalArgumentException" package="java.lang" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

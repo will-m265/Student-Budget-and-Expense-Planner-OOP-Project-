@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.&#10;&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="This push contains the finalised version of the program. Everything appears to run as expected.&#10;&#10;Implements File handling, alerts,">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Expense.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Expense.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Income.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Income.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/OneTimeExpense.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/OneTimeExpense.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/RecurringExpense.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/RecurringExpense.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Transaction.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Transaction.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Category.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Expense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Expense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Income.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Income.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/OneTimeExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/OneTimeExpense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/RecurringExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/RecurringExpense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Transaction.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -46,61 +62,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000379348455573" />
-      <entry key="MS500" value="1.2258420805164227" />
-      <entry key="S2" value="2.159014983061575" />
-      <entry key="S5" value="2.608304068599225" />
-      <entry key="S10" value="2.8500188465028446" />
-      <entry key="S30" value="4.334036652795947" />
-      <entry key="S60" value="6.101329432553797" />
-      <entry key="M2" value="7.749651976357125" />
-      <entry key="M5" value="11.580568901535582" />
-      <entry key="M10" value="21.323882390358676" />
-      <entry key="M15" value="32.274928295287836" />
-      <entry key="M30" value="63.53620116897018" />
-      <entry key="H1" value="120.50666552763599" />
-      <entry key="H2" value="234.4150259983407" />
-      <entry key="H4" value="396.6685452363324" />
-      <entry key="D1" value="695.6330677602314" />
-      <entry key="W1" value="774.7207238443252" />
+      <entry key="MS100" value="1.0080880072187124" />
+      <entry key="MS500" value="1.3868478890102787" />
+      <entry key="S2" value="2.3249774069037246" />
+      <entry key="S5" value="3.9868439045081634" />
+      <entry key="S10" value="7.596310051225511" />
+      <entry key="S30" value="21.225737865877186" />
+      <entry key="S60" value="31.258247055069923" />
+      <entry key="M2" value="38.835192852622605" />
+      <entry key="M5" value="46.670386798656125" />
+      <entry key="M10" value="61.79809572465203" />
+      <entry key="M15" value="78.14679679931642" />
+      <entry key="M30" value="117.57104618332347" />
+      <entry key="H1" value="173.05831661789952" />
+      <entry key="H2" value="273.2220022723685" />
+      <entry key="H4" value="450.5237102139845" />
+      <entry key="D1" value="901.1549598318531" />
+      <entry key="W1" value="1045.0044491889182" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.766045244820343E-93" />
-      <entry key="S5" value="1.355607487838726E-37" />
-      <entry key="S10" value="3.6818575309785434E-19" />
-      <entry key="S30" value="7.168090186116599E-7" />
-      <entry key="S60" value="8.554824806609483E-4" />
-      <entry key="M2" value="0.03213261043283437" />
-      <entry key="M5" value="0.3817961172472043" />
-      <entry key="M10" value="1.2584097356797335" />
-      <entry key="M15" value="2.1819069329549348" />
-      <entry key="M30" value="4.41459488736145" />
-      <entry key="H1" value="7.84561145181737" />
-      <entry key="H2" value="15.907318359171137" />
-      <entry key="H4" value="29.058279049556532" />
-      <entry key="D1" value="54.811522075175255" />
-      <entry key="W1" value="61.745437825909555" />
+      <entry key="S2" value="1.5044156887658438E-211" />
+      <entry key="S5" value="4.860779059725183E-85" />
+      <entry key="S10" value="8.266166865457046E-43" />
+      <entry key="S30" value="1.609560292118665E-14" />
+      <entry key="S60" value="2.1222445863508156E-7" />
+      <entry key="M2" value="8.075515790201377E-4" />
+      <entry key="M5" value="0.13065562821471727" />
+      <entry key="M10" value="0.8379696877506542" />
+      <entry key="M15" value="1.722534304464241" />
+      <entry key="M30" value="4.193357520042492" />
+      <entry key="H1" value="7.953255411716715" />
+      <entry key="H2" value="14.7526729561703" />
+      <entry key="H4" value="27.813833963290744" />
+      <entry key="D1" value="63.869890744734946" />
+      <entry key="W1" value="75.75733130855386" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9862698586510839" />
-      <entry key="MS500" value="1.222136031472688" />
-      <entry key="S2" value="2.157117650340559" />
-      <entry key="S5" value="2.6073568387379162" />
-      <entry key="S10" value="2.8494148225017177" />
-      <entry key="S30" value="4.333079979222242" />
-      <entry key="S60" value="6.101192230609297" />
-      <entry key="M2" value="7.780215244896698" />
-      <entry key="M5" value="11.95319481355191" />
-      <entry key="M10" value="22.563484086772885" />
-      <entry key="M15" value="34.43345935451211" />
-      <entry key="M30" value="67.92360796760684" />
-      <entry key="H1" value="128.32641930598632" />
-      <entry key="H2" value="250.29934368346696" />
-      <entry key="H4" value="425.70875132894673" />
-      <entry key="D1" value="750.4396722010337" />
-      <entry key="W1" value="836.4653894345013" />
+      <entry key="MS100" value="0.9672407765585205" />
+      <entry key="MS500" value="1.3774818552109014" />
+      <entry key="S2" value="2.321699780970828" />
+      <entry key="S5" value="3.9846870498001317" />
+      <entry key="S10" value="7.5942740243423374" />
+      <entry key="S30" value="21.22379406148774" />
+      <entry key="S60" value="31.25678585868693" />
+      <entry key="M2" value="38.83495601397428" />
+      <entry key="M5" value="46.78938516461559" />
+      <entry key="M10" value="62.59740625273584" />
+      <entry key="M15" value="79.81845608533098" />
+      <entry key="M30" value="121.70960903039723" />
+      <entry key="H1" value="180.9652719560037" />
+      <entry key="H2" value="287.9380512965776" />
+      <entry key="H4" value="478.30982717605434" />
+      <entry key="D1" value="965.0168391614546" />
+      <entry key="W1" value="1120.7604914320661" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -123,7 +139,8 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
 }</component>
   <component name="SharedIndexes">
@@ -163,7 +180,8 @@
     <MESSAGE value="Push to fix a constructor error in the RecurringExpense class.&#10;&#10;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
     <MESSAGE value="Push implementing the main class for the project. Everything works and is stable but a key feature is missing (Expenses aren't currently deducted from the savings of the user). This will be done at a later date. &#10;&#10;Updates to be made:&#10;1. File I/O is currently being developed.&#10;2. GUI is under consideration.&#10;&#10;Fixes: &#10;1. corrected the  abstract double method, calculateEffectiveAmount, in the Transaction, Expense and Income classes.&#10;&#10;2. Rewrote the getAnnualizedCost method in the RecurringExpense class." />
     <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.&#10;&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.&#10;&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
