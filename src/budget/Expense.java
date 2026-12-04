@@ -1,23 +1,29 @@
-package src;
+package budget;
 
 import java.util.ArrayList;
 import java.util.List;
 
+//Represents outflow of funds and manages the wallet of the user
+//Inherits from Transaction
 public class Expense extends Transaction {
+    //Fields specific to each individual expense
     private String paymentMethod;
-    private boolean recorded;
+    private boolean recorded;  //Prevents the same expense from being deducted twice
 
+    //Fields to determine current wallet attributes
     private static double totalIncome = 0;
     private static double totalSpent = 0;
     private static double budget = 0;
-    private static double walletAlertPercent = 80;
-    private static double categoryAlertPercent = 80;
+    private static double walletAlertPercent = 80; //Default warning for total wallet usage
+    private static double categoryAlertPercent = 80; //Default warning when a category passes its threshold
 
     private static double[] categoryPercent = new double[Category.values().length];
     private static double[] categorySpent = new double[Category.values().length];
 
+    //An Array List which stores all the recorded expenses
     private static List<Expense> expenses = new ArrayList<>();
 
+    //Constructors for the expense class
     public Expense(){
         super();
         super.setTransactionId("EXP-000");
@@ -33,24 +39,29 @@ public class Expense extends Transaction {
         setPaymentMethod(paymentMethod);
     }
 
+    //Returns payment method
     public String getPaymentMethod() {
         return (paymentMethod != null && !paymentMethod.trim().isEmpty()) ? paymentMethod : "Cash";
     }
 
+
+    //Validates and sets the payment method.
     public void setPaymentMethod(String paymentMethod) {
         if (paymentMethod == null || paymentMethod.trim().isEmpty()) {
             throw new IllegalArgumentException("Payment method cannot be null or empty.");
         }
-        this.paymentMethod = paymentMethod.trim();
+        this.paymentMethod = paymentMethod.trim().toUpperCase();
     }
 
-    // this finds which slot in the arrays belongs to a category (and gives -1 if it couldn't find)
-    //im not sure what it can be used for but seems useful
+
+    //Maps a Category constant to its corresponding index in the parallel
+    //categoryPercent and categorySpent arrays.
+
     private static int getCategoryIndex(Category category) {
         return (category != null) ? category.ordinal() : -1;
     }
 
-    //setting up wallet i noticed we didn't have wallet
+    //Sets the overall budget limit
     public static void setBudget(double newBudget) {
         if (Double.isNaN(newBudget) || Double.isInfinite(newBudget) || newBudget < 0) {
             throw new IllegalArgumentException("Your budget can't be negative");
@@ -58,6 +69,7 @@ public class Expense extends Transaction {
         budget = newBudget;
     }
 
+    //Sets the % total of wallet funds at which the usage alert is triggered
     public static void setWalletAlertPercent(double percent) {
         if (Double.isNaN(percent) || Double.isInfinite(percent) || percent < 0 || percent > 100) {
             throw new IllegalArgumentException("Percentage must be between 0 and 100.");
@@ -65,6 +77,7 @@ public class Expense extends Transaction {
         walletAlertPercent = percent;
     }
 
+    //Sets the percentage of a category's allocation at which an alert is triggered
     public static void setCategoryAlertPercent(double percent) {
         if (Double.isNaN(percent) || Double.isInfinite(percent) || percent < 0 || percent > 100) {
             throw new IllegalArgumentException("Percentage must be between 0 and 100.");
@@ -72,8 +85,9 @@ public class Expense extends Transaction {
         categoryAlertPercent = percent;
     }
 
-    // Give a category a percentage of the wallet. All percentages together can't pass 100.
-    // Returns true if it worked, false if it didn't.
+
+    //Give a category a percentage of the wallet. All percentages together can't pass 100.
+    //Returns true if it worked, false if it didn't.
     public static boolean setCategoryPercent(Category category, double percent) {
         if (category == null) {
             throw new IllegalArgumentException("Category cannot be null.");
@@ -86,7 +100,7 @@ public class Expense extends Transaction {
             return false;
         }
 
-        //others is how much percent has already been taken by the other categories
+        //Sum percentage assigned to all other categories
         double others = 0;
         for (int i = 0; i < categoryPercent.length; i++) {
             if (i != index) {
@@ -100,6 +114,7 @@ public class Expense extends Transaction {
         return true;
     }
 
+    //Credits an amount to the wallet's total income
     public static void addIncome(double amount) {
         if (Double.isNaN(amount) || Double.isInfinite(amount) || amount < 0) {
             throw new IllegalArgumentException("Amount must be 0 or greater.");
@@ -109,6 +124,7 @@ public class Expense extends Transaction {
         }
     }
 
+    //Credits the amount declared in a Income object tot the wallet
     public static void addIncome(Income income) {
         if (income == null) {
             throw new IllegalArgumentException("Income cannot be null.");
@@ -116,17 +132,9 @@ public class Expense extends Transaction {
         addIncome(income.getAmount());
     }
 
-    //these are just getters
+    //Getters for the wallet
     public static double getBalance() {
         return totalIncome - totalSpent;
-    }
-
-    public static double getTotalIncome() {
-        return totalIncome;
-    }
-
-    public static double getTotalSpent() {
-        return totalSpent;
     }
 
     public static double getBudget() {
@@ -150,6 +158,7 @@ public class Expense extends Transaction {
     }
 
     // A category's value = its percentage of all the money put in the wallet
+    //Computes the GHS spending limit for a category based on its allocated percentage of total wallet income
     public static double getCategoryLimit(Category category) {
         int index = getCategoryIndex(category);
         if (index == -1) {
@@ -158,6 +167,7 @@ public class Expense extends Transaction {
         return totalIncome * categoryPercent[index] / 100.0;
     }
 
+    //Returns the total amount already spent in a category
     public static double getCategorySpent(Category category) {
         int index = getCategoryIndex(category);
         if (index == -1) {
@@ -166,9 +176,10 @@ public class Expense extends Transaction {
         return categorySpent[index];
     }
 
-    // the alerts
+    //The alerts
+    //The expense's category, or NOT_PROVIDED if it was never set
 
-    // The expense's category, or NOT_PROVIDED if it was never set (i need to learn how to do)
+    //Safely retrieves this expense's category, defaulting to Category.NOT_PROVIDED if null
     private Category safeCategory() {
         if (getCategory() == null) {
             return Category.NOT_PROVIDED;
@@ -176,10 +187,13 @@ public class Expense extends Transaction {
         return getCategory();
     }
 
+    //Checks whether this expense exceeds the current available wallet balance.
     public boolean exceedsWallet() {
         return getAmount() > getBalance();
     }
 
+    //Determines whether this expense triggers any alert condition (insufficient funds, over budget,
+    // wallet usage threshold, or category usage/over-allocation threshold).
     protected boolean hasAnyAlert() {
         if (exceedsWallet()) {
             return true;
@@ -208,6 +222,9 @@ public class Expense extends Transaction {
         return false;
     }
 
+    //Evaluates and prints all applicable spending alerts for this expense before it is recorded.
+    //If the expense exceeds the available wallet balance, prints an insufficient-funds alert and exits
+    // early because the transaction will be blocked.
     public void checkAlerts() {
         double amount = getAmount();
 
@@ -248,7 +265,8 @@ public class Expense extends Transaction {
         }
     }
 
-    // should print any alerts, and records it unless it is more than the wallet idk how to test though
+    //Runs alert checks and records this expense into the wallet totals, category totals, and expense
+    // history unless it was already recorded or exceeds available funds.
     public boolean recordExpense() {
         if (recorded) {
             return false;
@@ -265,14 +283,16 @@ public class Expense extends Transaction {
         return true;
     }
 
-    // summary part, also couldnt see this method in anyone's uml
 
+    //Appends the payment method to the base transaction summary.
     @Override
     public String getSummary() {
         return super.getSummary() + " | paid by " + getPaymentMethod();
     }
 
-    // Summary of everything: income, spending, budget, categories and every expense
+    //Summary of everything: income, spending, budget, categories and every expense
+    //Generates a multisection report of the entire wallet state, including totals, budget, alert rules,
+    // active category breakdowns, and every recorded expense.
     public static String getWalletSummary() {
         StringBuilder summary = new StringBuilder();
         summary.append("===== STUDENT PLANNER SUMMARY =====\n");
@@ -311,12 +331,13 @@ public class Expense extends Transaction {
         return summary.toString();
     }
 
+    //Validates and sets the Expense transaction ID, enforcing the EXP-### pattern.
     @Override
     public void setTransactionId(String id) {
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("ID cannot be null or empty.");
         }
-        String trimmed = id.trim();
+        String trimmed = id.trim().toUpperCase();
         if (!trimmed.matches("^EXP-\\d{3}$")) {
             throw new IllegalArgumentException(
                     "Invalid Expense ID '" + trimmed + "'. Expected format: EXP-### (e.g., EXP-101).");
@@ -324,12 +345,14 @@ public class Expense extends Transaction {
         super.setTransactionId(trimmed);
     }
 
-    //older methods that dont do much
+
+    //Identifies this transaction as a general Expense entry.
     @Override
     public String getTransactionType() {
         return "Expense";
     }
 
+    //Returns a negative amount because expenses reduce the net balance.
     @Override
     public double calculateEffectiveAmount() {
         return -getAmount();

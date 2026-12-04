@@ -1,4 +1,4 @@
-package src;
+package budget;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -11,9 +11,11 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+
 public class Main {
     public static void main(String[] args) {
 
+        //Polymorphic list storing all recorded Income, RecurringExpense, and OneTimeExpense objects
         List<Transaction> transactions = new ArrayList<>();
         boolean running = true;
 
@@ -21,9 +23,13 @@ public class Main {
         System.out.println(" STUDENT BUDGET AND EXPENSE PLANNER");
         System.out.println("===================================");
 
+        // Try-with-resources ensures the Scanner closes automatically on exit or error
         try (Scanner input = new Scanner(System.in)) {
             while (running) {
+                System.out.println();
                 System.out.println("Main Menu");
+                System.out.printf("Wallet Balance: GHS %.2f | Budget: GHS %.2f%n",
+                        Expense.getBalance(), Expense.getBudget());
                 System.out.println("1. Add Income");
                 System.out.println("2. Add Recurring Expense");
                 System.out.println("3. Add One-Time Expense");
@@ -33,16 +39,17 @@ public class Main {
                 System.out.println("7. Exit");
                 System.out.print("Choose an option (1-7): ");
 
+                //Parse menu selection as a full line to avoid leftover newline bugs in Scanner
                 int choice;
                 try {
                     choice = Integer.parseInt(input.nextLine().trim());
                 } catch (NumberFormatException e) {
-                    System.out.println("[Menu Error] Invalid input. Please enter a number between 1 and 6.");
+                    System.out.println("[Menu Error] Invalid input. Please enter a number between 1 and 7 inclusive.");
                     continue;
                 }
-
+                //Each case has dedicated error handling
                 switch (choice) {
-                    case 1:
+                    case 1: // Add Income
                         try {
                             System.out.print("Enter Transaction ID (e.g. INC-001): ");
                             String incId = input.nextLine();
@@ -61,6 +68,7 @@ public class Main {
                             System.out.print("Enter Income Source: ");
                             String incSource = input.nextLine();
 
+                            //Construct and validate Income, credit the wallet, and add to transaction log
                             Income income = new Income(incId, incAmount, incDate, incDesc, incCategory, incSource);
                             income.recordIncome();
                             transactions.add(income);
@@ -73,7 +81,7 @@ public class Main {
                         }
                         break;
 
-                    case 2:
+                    case 2: //Add Recurring Expense
                         try {
                             System.out.print("Enter Transaction ID (e.g. EXP-101): ");
                             String recId = input.nextLine();
@@ -95,7 +103,7 @@ public class Main {
                             System.out.print("Enter Billing Cycle Days (e.g. 30): ");
                             int recDays = parsePositiveIntInput(input);
 
-                            System.out.print("Is It An Auto-Renewal? (true/false): ");
+                            System.out.print("Is It An Auto-Renewal? (yes/no): ");
                             boolean recAutoRenewal = parseBooleanInput(input);
 
                             RecurringExpense recExpense = new RecurringExpense(recPayment, recId, recAmount, recDate,
@@ -114,7 +122,7 @@ public class Main {
                         }
                         break;
 
-                    case 3:
+                    case 3: //Add One-Time Expense
                         try {
                             System.out.print("Enter Transaction ID (e.g. EXP-201): ");
                             String oneId = input.nextLine();
@@ -136,12 +144,13 @@ public class Main {
                             System.out.print("Enter Business Name: ");
                             String oneVendor = input.nextLine();
 
-                            System.out.print("Is It An Essential Expense? (true/false): ");
+                            System.out.print("Is It An Essential Expense? (yes/no): ");
                             boolean oneEssential = parseBooleanInput(input);
 
                             OneTimeExpense oneExpense = new OneTimeExpense( onePayment, oneId, oneAmount, oneDate,
                                     oneDesc, oneCategory, oneVendor, oneEssential);
 
+                            //Only append to the master list if wallet checks approve and record the expense
                             if (oneExpense.recordExpense()) {
                                 transactions.add(oneExpense);
                                 System.out.println("One-Time Expense recorded successfully!");
@@ -155,7 +164,7 @@ public class Main {
                         }
                         break;
 
-                    case 4:
+                    case 4: //View Wallet Summary & Full Transaction Log
                         try {
                             printSummary(transactions);
                         } catch (IllegalArgumentException | IllegalStateException e) {
@@ -163,7 +172,7 @@ public class Main {
                         }
                         break;
 
-                    case 5:
+                    case 5: //Configure Budget, Alert Percentages, & Category Allocations
                         configureBudgetAndAlerts(input);
                         break;
 
@@ -171,13 +180,14 @@ public class Main {
                         try {
                             System.out.print("Enter file name: ");
                             String fileName = input.nextLine().trim();
+                            //Fall back to a default filename when blank, and append .txt if no extension is provided
                             if (fileName.isEmpty()) {
                                 fileName = "student_budget_report.txt";
                             } else if (!fileName.contains(".")) {
                                 fileName += ".txt";
                             }
                             File savedFile = saveToFile(transactions, fileName);
-                            System.out.println("All information successfully to: " + savedFile.getAbsolutePath());
+                            System.out.println("All information successfully saved to: " + savedFile.getAbsolutePath());
                         } catch (IllegalArgumentException e) {
                             System.out.println("[File Error] " + e.getMessage());
                         } catch (IOException e) {
@@ -185,7 +195,7 @@ public class Main {
                         }
                         break;
 
-                    case 7:
+                    case 7: //Exit Application
                         running = false;
                         System.out.println("Exiting...");
                         break;
@@ -196,12 +206,15 @@ public class Main {
                 }
             }
         } catch (NoSuchElementException | IllegalStateException e) {
+            //Handles premature EOF (e.g., Ctrl+D / Ctrl+Z) or a closed Scanner
             System.out.println("\n[Input Error] Input stream closed unexpectedly. Exiting application.");
         } catch (Exception e) {
+            //Catch-all safety net for any unforeseen runtime failures
             System.err.println("[Fatal Error] An unexpected error occurred: " + e.getMessage());
         }
     }
 
+    //Reads a line of input and parses it into a finite double
     private static double parseDoubleInput(Scanner input) {
         String raw = input.nextLine().trim();
         double value = Double.parseDouble(raw);
@@ -211,6 +224,7 @@ public class Main {
         return value;
     }
 
+    //Reads a line of input and parses it into a positive int
     private static int parsePositiveIntInput(Scanner input) {
         String raw = input.nextLine().trim();
         int value = Integer.parseInt(raw);
@@ -220,17 +234,20 @@ public class Main {
         return value;
     }
 
+    //Reads a line of input and strictly validates that it equals "yes" or "no"
     private static boolean parseBooleanInput(Scanner input) {
         String raw = input.nextLine().trim().toLowerCase();
-        if (raw.equals("true")) {
+        if (raw.equals("yes") || raw.equals("y")) {
             return true;
         }
-        if (raw.equals("false")) {
+        if (raw.equals("no") || raw.equals("n")) {
             return false;
         }
-        throw new IllegalArgumentException("Invalid boolean input '" + raw + "'. Expected 'true' or 'false'.");
+        throw new IllegalArgumentException("Invalid boolean input '" + raw + "'. Expected 'yes' or 'no'.");
     }
 
+    //Displays all selectable Category options excluding NOT_PROVIDED
+    //and returns the user's chosen enum constant.
     private static Category promptCategory(Scanner input) {
         List<Category> selectable = new ArrayList<>();
         for (Category c : Category.values()) {
@@ -252,6 +269,8 @@ public class Main {
         return selectable.get(choice - 1);
     }
 
+    //Prints the static wallet summary from Expense followed by a polymorphic
+    //listing of every recorded transaction and a cross-checked net balance.
     private static void printSummary(List<Transaction> transactions) {
         if (transactions == null) {
             throw new IllegalArgumentException("Transaction list cannot be null.");
@@ -265,6 +284,7 @@ public class Main {
             return;
         }
 
+        //Polymorphically print each transaction and verify net balance via calculateEffectiveAmount()
         double netBalance = 0.0;
         for (Transaction t : transactions) {
             if (t != null) {
@@ -275,6 +295,8 @@ public class Main {
         System.out.printf("Verified Net Balance: GHS %.2f%n", netBalance);
     }
 
+    //Displays the Budget & Alert Settings submenu, allowing the user to update
+    //the overall budget, wallet/category alert thresholds, and category allocations
     private static void configureBudgetAndAlerts(Scanner input) {
         System.out.println("\n--- BUDGET & ALERT SETTINGS ---");
         System.out.printf("1. Set Overall Budget (Current: GHS %.2f)%n", Expense.getBudget());
@@ -293,7 +315,7 @@ public class Main {
         }
 
         switch (subChoice) {
-            case 1:
+            case 1: //Update overall GHS spending budget
                 try {
                     System.out.print("Enter new overall budget (GHS): ");
                     double newBudget = parseDoubleInput(input);
@@ -306,7 +328,7 @@ public class Main {
                 }
                 break;
 
-            case 2:
+            case 2: //Update overall wallet usage alert percentage
                 try {
                     System.out.print("Enter wallet alert percentage (0-100): ");
                     double percent = parseDoubleInput(input);
@@ -319,7 +341,7 @@ public class Main {
                 }
                 break;
 
-            case 3:
+            case 3: //Update per-category usage alert percentage
                 try {
                     System.out.print("Enter category alert percentage (0-100): ");
                     double percent = parseDoubleInput(input);
@@ -332,9 +354,11 @@ public class Main {
                 }
                 break;
 
-            case 4:
+            case 4: //Assign a wallet percentage allocation to a specific category
                 try {
                     Category category = promptCategory(input);
+                    System.out.printf("Current allocation for %s: %.1f%%%n",
+                            category.getCategoryString(), Expense.getCategoryPercent(category));
                     System.out.printf("Enter allocation percentage for %s (0-100): ", category.getCategoryString());
                     double percent = parseDoubleInput(input);
                     if (Expense.setCategoryPercent(category, percent)) {
@@ -350,7 +374,7 @@ public class Main {
                 }
                 break;
 
-            case 5:
+            case 5: //Return to Main Menu
                 break;
 
             default:
@@ -359,6 +383,8 @@ public class Main {
         }
     }
 
+    //Writes a timestamped report containing the wallet summary, category allocations,
+    //all recorded transactions, and current balance to a text file.
     private static File saveToFile(List<Transaction> transactions, String fileName) throws IOException {
         if (transactions == null) {
             throw new IllegalArgumentException("Transactions cannot be null.");
@@ -373,7 +399,8 @@ public class Main {
                 System.lineSeparator());
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
-            writer.write("Generated on: " + timestamp + "\n");
+            writer.write("Generated on: " + timestamp);
+            writer.newLine();
             writer.newLine();
 
             writer.write(walletSummary);

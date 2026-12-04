@@ -1,10 +1,13 @@
-package src;
+package budget;
 
+//Represents an inflow of money into the student's wallet.
 public class Income extends Transaction {
+    //Field for income origin
     private String source;
+    //Tracks whether this income has already been credited to the shared wallet to prevent double-counting.
     private boolean recorded;
 
-    // +Income()
+    //Constructors
     public Income() {
         super();
         super.setTransactionId("INC-000");
@@ -20,18 +23,20 @@ public class Income extends Transaction {
         setSource(source);
     }
 
+    //Returns the source of this income, falling back to "Unknown Source" if unset.
     public String getSource() {
-        return (source != null && !source.trim().isEmpty()) ? source : "Unknown";
+        return (source != null && !source.trim().isEmpty()) ? source : "UNKNOWN SOURCE";
     }
 
-    // setSource(String source) : void
+    //Validates and sets the income source.
     public void setSource(String source) {
         if (source == null || source.trim().isEmpty()) {
             throw new IllegalArgumentException("Source cannot be empty.");
         }
-        this.source = source.trim();
+        this.source = source.trim().toUpperCase();
     }
 
+    //Credits this income's amount to the shared wallet tracked in Expense
     public boolean recordIncome() {
         if (recorded){
             return false;
@@ -41,12 +46,13 @@ public class Income extends Transaction {
         return true;
     }
 
+    //Validates and sets the Income transaction ID, enforcing the {@code INC-###} pattern.
     @Override
     public void setTransactionId(String id) {
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("ID cannot be null or empty.");
         }
-        String trimmed = id.trim();
+        String trimmed = id.trim().toUpperCase();
         if (!trimmed.matches("^INC-\\d{3}$")) {
             throw new IllegalArgumentException(
                     "Invalid Income ID '" + trimmed + "'. Expected format: INC-### (e.g., INC-101).");
@@ -54,18 +60,17 @@ public class Income extends Transaction {
         super.setTransactionId(trimmed);
     }
 
+    //Appends the income source to the base transaction summary.
     @Override
     public String getSummary() {
         return super.getSummary() + " | Source: " + getSource();
     }
 
-    // getTransactionType
     @Override
     public String getTransactionType() {
         return "Income";
     }
 
-    // calculateEffectiveAmount
     @Override
     public double calculateEffectiveAmount() {
         return getAmount();

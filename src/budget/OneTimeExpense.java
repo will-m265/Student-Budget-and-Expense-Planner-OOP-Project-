@@ -1,11 +1,14 @@
-package src;
+package budget;
 
-
+//Represents a non-recurring purchase
 public class OneTimeExpense extends Expense{
 
+    // Name of the merchant or business where the purchase occurred.
     private String vendor;
+    //Indicates whether this purchase was a necessity
     private boolean isEssential;
 
+   //Constructors
     public OneTimeExpense(){
         super();
         super.setTransactionId("EXP-200");
@@ -22,7 +25,7 @@ public class OneTimeExpense extends Expense{
     }
 
     public String getVendor() {
-        return (vendor != null && !vendor.trim().isEmpty()) ? vendor : "Unknown Vendor";
+        return (vendor != null && !vendor.trim().isEmpty()) ? vendor : "UNKNOWN VENDOR";
     }
 
     public void setVendor(String vendor) {
@@ -32,6 +35,7 @@ public class OneTimeExpense extends Expense{
         this.vendor = vendor.trim().toUpperCase();
     }
 
+    //Returns whether this purchase is marked as essential.
     public boolean isEssential() {
         return isEssential;
     }
@@ -40,12 +44,13 @@ public class OneTimeExpense extends Expense{
         this.isEssential = isEssential;
     }
 
+    //Validates and sets the OneTimeExpense ID, enforcing EXP-2## as the format
     @Override
     public void setTransactionId(String id) {
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("ID cannot be null or empty.");
         }
-        String trimmed = id.trim();
+        String trimmed = id.trim().toUpperCase();
         if (!trimmed.matches("^EXP-2\\d{2}$")) {
             throw new IllegalArgumentException(
                     "Invalid One-Time Expense ID '" + trimmed + "'. Expected format: EXP-2## (e.g., EXP-201).");
@@ -53,6 +58,8 @@ public class OneTimeExpense extends Expense{
         super.setTransactionId(trimmed);
     }
 
+    //Runs standard expense alerts and appends an extra reminder whenever an alert is triggered by a non-essential
+    // purchase.
     @Override
     public void checkAlerts() {
         super.checkAlerts();
@@ -62,6 +69,7 @@ public class OneTimeExpense extends Expense{
         }
     }
 
+    //Appends the vendor name and essential status to the base expense summary
     @Override
     public String getSummary() {
         return super.getSummary() + String.format(" | Vendor: %s | Essential: %b",
