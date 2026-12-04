@@ -1,33 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="This push contains the finalised version of the program. Everything appears to run as expected.&#10;&#10;Implements File writing, refined the alerts for the Expense class, implements a wallet for the user to track their net balance and spending, improved error handling in several classes.">
-      <change beforePath="$PROJECT_DIR$/.idea/Student-Budget-and-Expense-Planner-OOP-Project-.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Student-Budget-and-Expense-Planner-OOP-Project-.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/Student-Budget-and-Expense-Planner-OOP-Project-.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Category.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Expense.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Income.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/OneTimeExpense.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/RecurringExpense.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Student-Budget-and-Expense-Planner-OOP-Project-/src/Transaction.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/Category.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Expense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/Expense.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Income.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/Income.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/OneTimeExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/OneTimeExpense.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/RecurringExpense.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/RecurringExpense.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/budget/Transaction.java" afterDir="false" />
-    </list>
+    <list default="true" id="cf33fec3-c96c-4c60-9133-7139752825a1" name="Changes" comment="Final push for the project. &#10;&#10;This one includes:&#10; 1. comments for a majority of the methods and their roles in the program. &#10; 2. The README.md has been updated to include the project features, structure, class hierarchy, instructions to compile and run, and test cases for the program.&#10; &#10; &#10; Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10; Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10; Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -72,61 +46,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000004512" />
-      <entry key="S5" value="1.0000448557898636" />
-      <entry key="S10" value="1.0113943546219464" />
-      <entry key="S30" value="1.6509885407826017" />
-      <entry key="S60" value="3.148585673785769" />
-      <entry key="M2" value="5.3492727622411875" />
-      <entry key="M5" value="11.964205446493462" />
-      <entry key="M10" value="21.89979876803188" />
-      <entry key="M15" value="28.32165489854433" />
-      <entry key="M30" value="38.956338877478174" />
-      <entry key="H1" value="63.51443723267467" />
-      <entry key="H2" value="146.28114287284586" />
-      <entry key="H4" value="331.82306157029853" />
-      <entry key="D1" value="948.4916672381855" />
-      <entry key="W1" value="1181.554149548" />
+      <entry key="MS100" value="1.0000000000000002" />
+      <entry key="MS500" value="1.0010611114969623" />
+      <entry key="S2" value="1.4833599956746006" />
+      <entry key="S5" value="3.831523663376677" />
+      <entry key="S10" value="7.50498275647664" />
+      <entry key="S30" value="15.814941066382154" />
+      <entry key="S60" value="27.244742096346634" />
+      <entry key="M2" value="47.94979905743264" />
+      <entry key="M5" value="81.08873241014503" />
+      <entry key="M10" value="105.60940653130703" />
+      <entry key="M15" value="118.90765652007943" />
+      <entry key="M30" value="138.65606619961468" />
+      <entry key="H1" value="167.88526147142156" />
+      <entry key="H2" value="251.5216988220583" />
+      <entry key="H4" value="437.0253416686726" />
+      <entry key="D1" value="1058.565731775118" />
+      <entry key="W1" value="1294.8600847487253" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.730135990007893E-165" />
-      <entry key="S5" value="2.143924740034591E-66" />
-      <entry key="S10" value="1.4642147178725497E-33" />
-      <entry key="S30" value="1.1355377833721372E-11" />
-      <entry key="S60" value="3.369774151737975E-6" />
-      <entry key="M2" value="0.0018356944603440868" />
-      <entry key="M5" value="0.0804489090922582" />
-      <entry key="M10" value="0.2836477137469998" />
-      <entry key="M15" value="0.43243661790292504" />
-      <entry key="M30" value="0.7183807906564085" />
-      <entry key="H1" value="1.6839958768252137" />
-      <entry key="H2" value="5.696176488561353" />
-      <entry key="H4" value="16.76301919727929" />
-      <entry key="D1" value="60.74139681340989" />
-      <entry key="W1" value="78.49769547773846" />
+      <entry key="MS500" value="2.134039828162537E-117" />
+      <entry key="S2" value="6.796739581074724E-30" />
+      <entry key="S5" value="2.1523864633783675E-12" />
+      <entry key="S10" value="1.467101381424733E-6" />
+      <entry key="S30" value="0.011362835218528735" />
+      <entry key="S60" value="0.10659661142819195" />
+      <entry key="M2" value="0.3265963255564013" />
+      <entry key="M5" value="0.6646820503771822" />
+      <entry key="M10" value="0.9594623872959694" />
+      <entry key="M15" value="1.1566326685884645" />
+      <entry key="M30" value="1.521711822122348" />
+      <entry key="H1" value="2.494172559019451" />
+      <entry key="H2" value="6.412415692118322" />
+      <entry key="H4" value="17.35874389908544" />
+      <entry key="D1" value="61.49892321011397" />
+      <entry key="W1" value="79.4529194136884" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526379980439373" />
-      <entry key="MS500" value="0.9903428719330246" />
-      <entry key="S2" value="0.9975769252689561" />
-      <entry key="S5" value="0.9990748727657499" />
-      <entry key="S10" value="1.01090284113519" />
-      <entry key="S30" value="1.6507063737485548" />
-      <entry key="S60" value="3.1483141268628643" />
-      <entry key="M2" value="5.350852087484389" />
-      <entry key="M5" value="12.043991162666844" />
-      <entry key="M10" value="22.182299289060545" />
-      <entry key="M15" value="28.75271079558498" />
-      <entry key="M30" value="39.67283594195192" />
-      <entry key="H1" value="65.19354378676023" />
-      <entry key="H2" value="151.96615968589163" />
-      <entry key="H4" value="348.57071925852034" />
-      <entry key="D1" value="1009.2255872252434" />
-      <entry key="W1" value="1260.0505269080852" />
+      <entry key="MS100" value="0.9794202975869271" />
+      <entry key="MS500" value="0.9969036012552106" />
+      <entry key="S2" value="1.481567234466109" />
+      <entry key="S5" value="3.8294843030717014" />
+      <entry key="S10" value="7.502970955958169" />
+      <entry key="S30" value="15.82276294310571" />
+      <entry key="S60" value="27.339797943493643" />
+      <entry key="M2" value="48.25826873468435" />
+      <entry key="M5" value="81.73813853741923" />
+      <entry key="M10" value="106.5585358022546" />
+      <entry key="M15" value="120.05631875075275" />
+      <entry key="M30" value="140.1723955902741" />
+      <entry key="H1" value="170.372993135342" />
+      <entry key="H2" value="257.92245479323856" />
+      <entry key="H4" value="454.3685706556458" />
+      <entry key="D1" value="1120.0571211494016" />
+      <entry key="W1" value="1374.3116743932233" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -193,7 +167,9 @@
     <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for.&#10;&#10;&#10;Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10;Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10;Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
     <MESSAGE value="Implements Exception handling where necessary and fixed some bugs within the code.&#10;&#10;Introduced alerts for the expense class and One-Time Expense class that give user information for better decision making as the program is built for." />
     <MESSAGE value="This push contains the finalised version of the program. Everything appears to run as expected.&#10;&#10;Implements File writing, refined the alerts for the Expense class, implements a wallet for the user to track their net balance and spending, improved error handling in several classes." />
-    <option name="LAST_COMMIT_MESSAGE" value="This push contains the finalised version of the program. Everything appears to run as expected.&#10;&#10;Implements File writing, refined the alerts for the Expense class, implements a wallet for the user to track their net balance and spending, improved error handling in several classes." />
+    <MESSAGE value="Final push for the project. &#10;&#10;This one includes:&#10; 1. comments for a majority of the methods and their roles in the program. &#10; 2. The README.md has been updated to include the project features, structure, class hierarchy, instructions to compile and run, and test cases for the program.&#10; &#10; &#10; Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10; Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10; Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <MESSAGE value="Final push for the project.&#10;&#10;This one includes:&#10; 1. comments for a majority of the methods and their roles in the program.&#10; 2. The README.md has been updated to include the project features, structure, class hierarchy, instructions to compile and run, and test cases for the program.&#10; 3. The directory structure has been reorganized to fix the error when the repository was cloned&#10;&#10; Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10; Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10; Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
+    <option name="LAST_COMMIT_MESSAGE" value="Final push for the project.&#10;&#10;This one includes:&#10; 1. comments for a majority of the methods and their roles in the program.&#10; 2. The README.md has been updated to include the project features, structure, class hierarchy, instructions to compile and run, and test cases for the program.&#10; 3. The directory structure has been reorganized to fix the error when the repository was cloned&#10;&#10; Co-authored-by: B-gif13 &lt;vistaellen6@gmail.com&gt;&#10; Co-authored-by: en-claire &lt;claire.nwamaka@gmail.com&gt;&#10; Co-authored-by: TypeBig &lt;enowveron84@gmail.com&gt;" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

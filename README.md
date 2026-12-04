@@ -94,7 +94,7 @@ Run the following test cases in order from a fresh start of `budget.Main` (`Wall
 | **TC-14** | Boolean Parsing | Option `3` → Essential: `yeah` | `[One-Time Expense Error] Invalid boolean input 'yeah'. Expected 'yes' or 'no'. Expense was not added.` |
 | **TC-15** | Non-Positive Billing Cycle | Option `2` → Billing Cycle Days: `0` | `[Recurring Expense Error] Value must be greater than 0. Expense was not added.` |
 
-### 3. Sample Expected Summary Output (After TC-01 through TC-07)
+### 3. Expected Summary Output
 
 ```text
 ===== STUDENT PLANNER SUMMARY =====
